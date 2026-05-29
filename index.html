@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="TechMaroc - Trouvez un technicien qualifié près de chez vous au Maroc. Électriciens, plombiers, menuisiers et bien plus."/>
+  <meta name="keywords" content="technicien maroc, electricien, plombier, réparation, dépannage, casablanca, rabat"/>
+  <meta property="og:title" content="TechMaroc - Techniciens Qualifiés au Maroc"/>
+  <meta property="og:description" content="Trouvez un technicien qualifié près de chez vous en quelques clics"/>
+  <title>TechMaroc — Techniciens Qualifiés Partout au Maroc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">
+      <span class="loader-t">T</span><span class="loader-rest">echMaroc</span>
+    </div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p class="loader-text">Chargement en cours...</p>
+  </div>
+  <div class="loader-particles" id="loaderParticles"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo">
+      <span class="logo-icon"><i class="fas fa-tools"></i></span>
+      <span class="logo-text">Tech<span class="logo-accent">Maroc</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#how" class="nav-link">Comment ça marche</a></li>
+      <li><a href="#techniciens" class="nav-link">Techniciens</a></li>
+      <li><a href="#avis" class="nav-link">Avis</a></li>
+      <li><a href="#" class="nav-link" onclick="openModal('loginModal')">Connexion</a></li>
+      <li><a href="#" class="btn-nav" onclick="openModal('registerModal')">Inscription gratuite</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème">
+        <i class="fas fa-sun" id="themeIcon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+  <canvas id="particleCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge animate-in" style="animation-delay:0.2s">
+      <i class="fas fa-map-marker-alt"></i> Disponible dans toutes les villes du Maroc
+    </div>
+    <h1 class="hero-title animate-in" style="animation-delay:0.4s">
+      Trouvez un<br/><span class="gradient-text">technicien qualifié</span><br/>près de chez vous
+    </h1>
+    <p class="hero-subtitle animate-in" style="animation-delay:0.6s">
+      Connectez-vous instantanément avec des professionnels vérifiés. Électriciens, plombiers, mécaniciens et plus encore — disponibles 24h/24.
+    </p>
+
+    <!-- SEARCH BAR -->
+    <div class="search-container animate-in" style="animation-delay:0.8s">
+      <div class="search-bar">
+        <div class="search-field">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Quel technicien cherchez-vous ?" autocomplete="off"/>
+          <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field location-field">
+          <i class="fas fa-map-marker-alt search-icon"></i>
+          <input type="text" id="locationInput" placeholder="Ville ou quartier"/>
+          <button class="locate-btn" id="locateBtn" title="Ma position">
+            <i class="fas fa-crosshairs"></i>
+          </button>
+        </div>
+        <button class="search-btn" onclick="performSearch()">
+          <i class="fas fa-search"></i> <span>Rechercher</span>
+        </button>
+      </div>
+      <div class="search-tags">
+        <span>Populaire :</span>
+        <button class="tag" onclick="quickSearch('Électricien')">Électricien</button>
+        <button class="tag" onclick="quickSearch('Plombier')">Plombier</button>
+        <button class="tag" onclick="quickSearch('Climatisation')">Climatisation</button>
+        <button class="tag" onclick="quickSearch('Réparateur Téléphone')">Téléphone</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="hero-stats animate-in" style="animation-delay:1s">
+      <div class="stat-item">
+        <span class="stat-number" data-target="2500">0</span><span class="stat-plus">+</span>
+        <span class="stat-label">Techniciens</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="18000">0</span><span class="stat-plus">+</span>
+        <span class="stat-label">Clients satisfaits</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="45000">0</span><span class="stat-plus">+</span>
+        <span class="stat-label">Interventions</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="28">0</span><span class="stat-plus"></span>
+        <span class="stat-label">Villes couvertes</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-indicator">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-header scroll-reveal">
+      <span class="section-tag">Simple & Rapide</span>
+      <h2 class="section-title">Comment ça marche ?</h2>
+      <p class="section-desc">Trouvez et réservez un technicien en 3 étapes simples</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card scroll-reveal" style="--delay:0s">
+        <div class="step-number">01</div>
+        <div class="step-icon"><i class="fas fa-search"></i></div>
+        <h3>Cherchez</h3>
+        <p>Entrez le service dont vous avez besoin et votre localisation au Maroc.</p>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="step-card scroll-reveal" style="--delay:0.15s">
+        <div class="step-number">02</div>
+        <div class="step-icon"><i class="fas fa-user-check"></i></div>
+        <h3>Choisissez</h3>
+        <p>Comparez les profils, avis et tarifs. Sélectionnez le meilleur technicien.</p>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="step-card scroll-reveal" style="--delay:0.3s">
+        <div class="step-number">03</div>
+        <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+        <h3>Réservez</h3>
+        <p>Fixez un rendez-vous et suivez l'intervention en temps réel.</p>
+        <div class="step-arrow" style="opacity:0"><i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="section-header scroll-reveal">
+      <span class="section-tag">15 Spécialités</span>
+      <h2 class="section-title">Nos catégories de services</h2>
+      <p class="section-desc">Des professionnels qualifiés pour tous vos besoins</p>
+    </div>
+    <div class="categories-grid" id="categoriesGrid"></div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section" id="map">
+  <div class="container">
+    <div class="section-header scroll-reveal">
+      <span class="section-tag">Géolocalisation</span>
+      <h2 class="section-title">Techniciens près de vous</h2>
+      <p class="section-desc">Trouvez les professionnels disponibles dans votre zone</p>
+    </div>
+    <div class="map-wrapper scroll-reveal">
+      <div class="map-controls">
+        <div class="map-search">
+          <i class="fas fa-map-marker-alt"></i>
+          <input type="text" id="mapSearch" placeholder="Chercher une ville..."/>
+          <button onclick="searchOnMap()"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="map-filters">
+          <button class="map-filter active" onclick="filterMap('all',this)">Tous</button>
+          <button class="map-filter" onclick="filterMap('available',this)">Disponibles</button>
+          <button class="map-filter" onclick="filterMap('top',this)">Top notés</button>
+        </div>
+      </div>
+      <div id="map-container" class="map-container">
+        <iframe 
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-5.5,30.0,-1.0,35.5&layer=mapnik&marker=33.5731,-7.5898"
+          style="width:100%;height:100%;border:none;border-radius:16px"
+          title="Carte du Maroc TechMaroc"
+          loading="lazy">
+        </iframe>
+        <div class="map-pins" id="mapPins"></div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot available"></span> Disponible</div>
+        <div class="legend-item"><span class="legend-dot busy"></span> Occupé</div>
+        <div class="legend-item"><span class="legend-dot top"></span> Top noté</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICIENS -->
+<section class="techniciens-section" id="techniciens">
+  <div class="container">
+    <div class="section-header scroll-reveal">
+      <span class="section-tag">Nos Professionnels</span>
+      <h2 class="section-title">Techniciens vedettes</h2>
+      <p class="section-desc">Les mieux notés de la semaine</p>
+    </div>
+    <div class="tech-filters scroll-reveal">
+      <button class="tf active" onclick="filterTechs('all',this)">Tous</button>
+      <button class="tf" onclick="filterTechs('Casablanca',this)">Casablanca</button>
+      <button class="tf" onclick="filterTechs('Rabat',this)">Rabat</button>
+      <button class="tf" onclick="filterTechs('Marrakech',this)">Marrakech</button>
+      <button class="tf" onclick="filterTechs('Fès',this)">Fès</button>
+    </div>
+    <div class="technicians-grid" id="techniciansGrid"></div>
+    <div class="center-btn scroll-reveal">
+      <button class="btn-primary" onclick="openModal('allTechsModal')">
+        <i class="fas fa-users"></i> Voir tous les techniciens
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="avis">
+  <div class="container">
+    <div class="section-header scroll-reveal">
+      <span class="section-tag">Témoignages</span>
+      <h2 class="section-title">Ce que disent nos clients</h2>
+      <p class="section-desc">Plus de 18 000 clients satisfaits à travers le Maroc</p>
+    </div>
+    <div class="reviews-slider" id="reviewsSlider">
+      <div class="reviews-track" id="reviewsTrack"></div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideReviews(-1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" onclick="slideReviews(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section scroll-reveal">
+  <div class="cta-bg">
+    <div class="cta-orb"></div>
+  </div>
+  <div class="container">
+    <div class="cta-content">
+      <h2>Vous êtes technicien professionnel ?</h2>
+      <p>Rejoignez TechMaroc et développez votre clientèle dans tout le Maroc. Inscription gratuite, sans commission les 3 premiers mois.</p>
+      <div class="cta-btns">
+        <button class="btn-primary" onclick="openModal('techRegisterModal')">
+          <i class="fas fa-hard-hat"></i> Devenir technicien partenaire
+        </button>
+        <button class="btn-ghost" onclick="openModal('loginModal')">
+          <i class="fas fa-info-circle"></i> En savoir plus
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon"><i class="fas fa-tools"></i></span>
+            <span class="logo-text">Tech<span class="logo-accent">Maroc</span></span>
+          </a>
+          <p>La plateforme N°1 au Maroc pour trouver des techniciens qualifiés près de chez vous, rapidement et en toute confiance.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Électricien</a></li>
+            <li><a href="#">Plombier</a></li>
+            <li><a href="#">Climatisation</a></li>
+            <li><a href="#">Réparation TV</a></li>
+            <li><a href="#">Réparation Téléphone</a></li>
+            <li><a href="#">Installation Réseau</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Entreprise</h4>
+          <ul>
+            <li><a href="#">À propos de nous</a></li>
+            <li><a href="#">Comment ça marche</a></li>
+            <li><a href="#">Devenir partenaire</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Presse</a></li>
+            <li><a href="#">Carrières</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Centre d'aide (FAQ)</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Conditions d'utilisation</a></li>
+            <li><a href="#">Politique de confidentialité</a></li>
+            <li><a href="#">Cookies</a></li>
+            <li><a href="#">Signaler un problème</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact">
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Casablanca, Maroc</span></div>
+            <div class="contact-item"><i class="fas fa-phone"></i><span>+212 5XX-XXXXXX</span></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i><span>contact@techmaroc.ma</span></div>
+            <div class="contact-item"><i class="fas fa-clock"></i><span>Lun–Sam : 8h–20h</span></div>
+          </div>
+          <div class="app-badges">
+            <a href="#" class="app-badge">
+              <i class="fab fa-apple"></i><span><small>Disponible sur</small>App Store</span>
+            </a>
+            <a href="#" class="app-badge">
+              <i class="fab fa-google-play"></i><span><small>Disponible sur</small>Google Play</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2025 TechMaroc. Tous droits réservés. Fait avec <i class="fas fa-heart" style="color:#ef4444"></i> au Maroc.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Confidentialité</a>
+        <a href="#">CGU</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ======= MODALS ======= -->
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal glass-card">
+    <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo"><i class="fas fa-tools"></i></div>
+      <h2>Bienvenue</h2>
+      <p>Connectez-vous à votre compte TechMaroc</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('client','login')">Client</button>
+      <button class="tab" onclick="switchTab('tech','login')">Technicien</button>
+    </div>
+    <form class="modal-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" placeholder="votre@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Mot de passe</label>
+        <div class="password-field">
+          <input type="password" id="loginPass" placeholder="••••••••" required/>
+          <button type="button" class="toggle-pass" onclick="togglePass('loginPass')"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="checkbox-label"><input type="checkbox"/> Se souvenir de moi</label>
+        <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+      </div>
+      <button type="submit" class="btn-primary full-width">Se connecter</button>
+      <div class="divider"><span>ou continuer avec</span></div>
+      <div class="social-login">
+        <button type="button" class="social-btn google"><i class="fab fa-google"></i> Google</button>
+        <button type="button" class="social-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</button>
+      </div>
+      <p class="modal-switch">Pas de compte ? <a href="#" onclick="switchModal('loginModal','registerModal')">Inscrivez-vous</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal glass-card">
+    <button class="modal-close" onclick="closeModal('registerModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo"><i class="fas fa-user-plus"></i></div>
+      <h2>Créer un compte</h2>
+      <p>Rejoignez TechMaroc gratuitement</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('client','register')">Client</button>
+      <button class="tab" onclick="switchModal('registerModal','techRegisterModal')">Technicien</button>
+    </div>
+    <form class="modal-form" onsubmit="handleRegister(event)">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Mohamed" required/>
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="El Fassi" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" placeholder="votre@email.com" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-phone"></i> Téléphone</label>
+        <input type="tel" placeholder="+212 6XX-XXXXXX" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-map-marker-alt"></i> Ville</label>
+        <select required>
+          <option value="">Sélectionnez votre ville</option>
+          <option>Casablanca</option><option>Rabat</option><option>Marrakech</option>
+          <option>Fès</option><option>Tanger</option><option>Agadir</option>
+          <option>Meknès</option><option>Oujda</option><option>Kénitra</option>
+          <option>Tétouan</option><option>Safi</option><option>El Jadida</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Mot de passe</label>
+        <div class="password-field">
+          <input type="password" id="regPass" placeholder="Minimum 8 caractères" required/>
+          <button type="button" class="toggle-pass" onclick="togglePass('regPass')"><i class="fas fa-eye"></i></button>
+        </div>
+        <div class="password-strength" id="passStrength"></div>
+      </div>
+      <label class="checkbox-label terms">
+        <input type="checkbox" required/> J'accepte les <a href="#">CGU</a> et la <a href="#">Politique de confidentialité</a>
+      </label>
+      <button type="submit" class="btn-primary full-width">Créer mon compte</button>
+      <p class="modal-switch">Déjà un compte ? <a href="#" onclick="switchModal('registerModal','loginModal')">Se connecter</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Tech Register Modal -->
+<div class="modal-overlay" id="techRegisterModal">
+  <div class="modal glass-card modal-wide">
+    <button class="modal-close" onclick="closeModal('techRegisterModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo"><i class="fas fa-hard-hat"></i></div>
+      <h2>Devenir technicien partenaire</h2>
+      <p>Rejoignez notre réseau de professionnels vérifiés</p>
+    </div>
+    <div class="progress-steps">
+      <div class="prog-step active" data-step="1"><span>1</span> Infos personnelles</div>
+      <div class="prog-step" data-step="2"><span>2</span> Compétences</div>
+      <div class="prog-step" data-step="3"><span>3</span> Documents</div>
+    </div>
+    <form class="modal-form" onsubmit="handleTechRegister(event)" id="techForm">
+      <!-- Step 1 -->
+      <div class="form-step active" id="techStep1">
+        <div class="form-row-2">
+          <div class="form-group"><label>Prénom</label><input type="text" placeholder="Omar" required/></div>
+          <div class="form-group"><label>Nom</label><input type="text" placeholder="Benali" required/></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" required/></div>
+        <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="+212 6XX-XXXXXX" required/></div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Ville</label>
+            <select required><option value="">Ville</option><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Fès</option><option>Tanger</option><option>Agadir</option></select>
+          </div>
+          <div class="form-group"><label>Quartier</label><input type="text" placeholder="Maârif, Hay Riad..."/></div>
+        </div>
+        <button type="button" class="btn-primary full-width" onclick="nextStep(2)">Suivant <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <!-- Step 2 -->
+      <div class="form-step" id="techStep2">
+        <div class="form-group">
+          <label>Spécialité principale</label>
+          <select required id="techSpecialty">
+            <option value="">Choisissez votre spécialité</option>
+            <option>Électricien</option><option>Plombier</option><option>Menuisier</option>
+            <option>Peintre</option><option>Climatisation</option><option>Réparateur TV</option>
+            <option>Réparateur Téléphone</option><option>Réparateur Ordinateur</option>
+            <option>Serrurier</option><option>Mécanicien</option><option>Jardinier</option>
+            <option>Agent de Nettoyage</option><option>Caméras de Surveillance</option>
+            <option>Installation Réseau</option><option>Fibre Optique</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Expérience (années)</label>
+          <input type="number" min="0" max="50" placeholder="5" required/>
+        </div>
+        <div class="form-group">
+          <label>Description de vos services</label>
+          <textarea rows="3" placeholder="Décrivez vos compétences et services..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Tarif horaire (MAD)</label>
+          <input type="number" min="50" placeholder="150" required/>
+        </div>
+        <div class="form-group">
+          <label>Disponibilités</label>
+          <div class="avail-grid">
+            <label class="day-check"><input type="checkbox" value="lun"/> Lundi</label>
+            <label class="day-check"><input type="checkbox" value="mar"/> Mardi</label>
+            <label class="day-check"><input type="checkbox" value="mer"/> Mercredi</label>
+            <label class="day-check"><input type="checkbox" value="jeu"/> Jeudi</label>
+            <label class="day-check"><input type="checkbox" value="ven"/> Vendredi</label>
+            <label class="day-check"><input type="checkbox" value="sam"/> Samedi</label>
+            <label class="day-check"><input type="checkbox" value="dim"/> Dimanche</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <button type="button" class="btn-ghost" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Retour</button>
+          <button type="button" class="btn-primary" onclick="nextStep(3)">Suivant <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="form-step" id="techStep3">
+        <div class="upload-zone" id="photoUpload" onclick="triggerUpload('photoFile')">
+          <i class="fas fa-camera"></i>
+          <p>Photo de profil</p>
+          <span>Cliquez pour uploader</span>
+          <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="previewFile(this,'photoUpload')"/>
+        </div>
+        <div class="upload-zone" id="certUpload" onclick="triggerUpload('certFile')">
+          <i class="fas fa-certificate"></i>
+          <p>Certificat / Diplôme</p>
+          <span>PDF, JPG ou PNG (max 5MB)</span>
+          <input type="file" id="certFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="previewFile(this,'certUpload')"/>
+        </div>
+        <div class="form-group">
+          <label>Numéro CIN</label>
+          <input type="text" placeholder="AA123456" required/>
+        </div>
+        <label class="checkbox-label terms">
+          <input type="checkbox" required/> J'accepte la charte de qualité TechMaroc et les CGU
+        </label>
+        <div class="form-row">
+          <button type="button" class="btn-ghost" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Retour</button>
+          <button type="submit" class="btn-primary">Soumettre ma candidature <i class="fas fa-check"></i></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal glass-card modal-wide">
+    <button class="modal-close" onclick="closeModal('bookingModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo"><i class="fas fa-calendar-plus"></i></div>
+      <h2>Réserver une intervention</h2>
+      <p id="bookingTechName">Technicien sélectionné</p>
+    </div>
+    <form class="modal-form" onsubmit="handleBooking(event)">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label><i class="fas fa-calendar"></i> Date</label>
+          <input type="date" required id="bookDate" min=""/>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-clock"></i> Heure</label>
+          <select required id="bookTime">
+            <option value="">Choisir l'heure</option>
+            <option>08:00</option><option>09:00</option><option>10:00</option>
+            <option>11:00</option><option>13:00</option><option>14:00</option>
+            <option>15:00</option><option>16:00</option><option>17:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-map-marker-alt"></i> Adresse exacte</label>
+        <input type="text" placeholder="Rue, quartier, ville..." required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-tools"></i> Description du problème</label>
+        <textarea rows="4" placeholder="Décrivez votre problème en détail pour aider le technicien à préparer son intervention..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-image"></i> Photos (optionnel)</label>
+        <div class="upload-zone small" onclick="triggerUpload('bookPhotos')">
+          <i class="fas fa-camera"></i>
+          <span>Ajouter des photos</span>
+          <input type="file" id="bookPhotos" multiple accept="image/*" style="display:none"/>
+        </div>
+      </div>
+      <div class="booking-summary" id="bookingSummary"></div>
+      <button type="submit" class="btn-primary full-width">
+        <i class="fas fa-check-circle"></i> Confirmer la réservation
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Tech Profile Modal -->
+<div class="modal-overlay" id="techProfileModal">
+  <div class="modal glass-card modal-wide">
+    <button class="modal-close" onclick="closeModal('techProfileModal')"><i class="fas fa-times"></i></button>
+    <div id="techProfileContent"></div>
+  </div>
+</div>
+
+<!-- Chat Modal -->
+<div class="modal-overlay" id="chatModal">
+  <div class="modal glass-card chat-modal">
+    <button class="modal-close" onclick="closeModal('chatModal')"><i class="fas fa-times"></i></button>
+    <div class="chat-header">
+      <div class="chat-avatar" id="chatAvatar"></div>
+      <div>
+        <h3 id="chatName">Nom du technicien</h3>
+        <span class="chat-status online"><i class="fas fa-circle"></i> En ligne</span>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-area">
+      <button class="chat-attach" onclick="triggerUpload('chatImg')"><i class="fas fa-image"></i></button>
+      <input type="file" id="chatImg" accept="image/*" style="display:none"/>
+      <input type="text" id="chatInput" placeholder="Écrire un message..." onkeypress="handleChatKey(event)"/>
+      <button class="chat-send" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard Modal -->
+<div class="modal-overlay" id="dashboardModal">
+  <div class="modal glass-card modal-full">
+    <button class="modal-close" onclick="closeModal('dashboardModal')"><i class="fas fa-times"></i></button>
+    <div class="dashboard">
+      <div class="dash-sidebar">
+        <div class="dash-profile">
+          <div class="dash-avatar">M</div>
+          <h4>Mohamed K.</h4>
+          <span class="dash-role">Client</span>
+        </div>
+        <nav class="dash-nav">
+          <button class="dash-item active" onclick="showDashTab('overview',this)"><i class="fas fa-tachometer-alt"></i> Tableau de bord</button>
+          <button class="dash-item" onclick="showDashTab('bookings',this)"><i class="fas fa-calendar-alt"></i> Mes réservations</button>
+          <button class="dash-item" onclick="showDashTab('favorites',this)"><i class="fas fa-heart"></i> Favoris</button>
+          <button class="dash-item" onclick="showDashTab('messages',this)"><i class="fas fa-comments"></i> Messages</button>
+          <button class="dash-item" onclick="showDashTab('reviews',this)"><i class="fas fa-star"></i> Mes avis</button>
+          <button class="dash-item" onclick="showDashTab('settings',this)"><i class="fas fa-cog"></i> Paramètres</button>
+        </nav>
+      </div>
+      <div class="dash-main">
+        <div class="dash-tab active" id="tab-overview">
+          <h2 class="dash-title">Tableau de bord</h2>
+          <div class="dash-stats">
+            <div class="dash-stat-card"><i class="fas fa-calendar-check"></i><div><span class="ds-num">3</span><span class="ds-lbl">Réservations actives</span></div></div>
+            <div class="dash-stat-card"><i class="fas fa-check-double"></i><div><span class="ds-num">12</span><span class="ds-lbl">Interventions terminées</span></div></div>
+            <div class="dash-stat-card"><i class="fas fa-heart"></i><div><span class="ds-num">5</span><span class="ds-lbl">Favoris</span></div></div>
+            <div class="dash-stat-card"><i class="fas fa-star"></i><div><span class="ds-num">4.8</span><span class="ds-lbl">Note moyenne donnée</span></div></div>
+          </div>
+          <h3 class="dash-subtitle">Prochaines interventions</h3>
+          <div class="upcoming-list" id="upcomingList"></div>
+        </div>
+        <div class="dash-tab" id="tab-bookings">
+          <h2 class="dash-title">Mes réservations</h2>
+          <div id="bookingsList"></div>
+        </div>
+        <div class="dash-tab" id="tab-favorites">
+          <h2 class="dash-title">Mes techniciens favoris</h2>
+          <div id="favoritesList"></div>
+        </div>
+        <div class="dash-tab" id="tab-messages">
+          <h2 class="dash-title">Messages</h2>
+          <div id="messagesList"></div>
+        </div>
+        <div class="dash-tab" id="tab-reviews">
+          <h2 class="dash-title">Mes avis</h2>
+          <div id="reviewsList"></div>
+        </div>
+        <div class="dash-tab" id="tab-settings">
+          <h2 class="dash-title">Paramètres du compte</h2>
+          <div class="settings-form">
+            <div class="form-group"><label>Prénom</label><input type="text" value="Mohamed"/></div>
+            <div class="form-group"><label>Nom</label><input type="text" value="Karimi"/></div>
+            <div class="form-group"><label>Email</label><input type="email" value="m.karimi@email.com"/></div>
+            <div class="form-group"><label>Téléphone</label><input type="tel" value="+212 661-234567"/></div>
+            <div class="form-group"><label>Ville</label><select><option>Casablanca</option></select></div>
+            <button class="btn-primary" type="button">Sauvegarder les modifications</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Toast -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">Action effectuée avec succès !</span>
+</div>
+
+<!-- Floating Action Buttons -->
+<div class="fab-container">
+  <button class="fab main-fab" id="fabMain" onclick="toggleFab()">
+    <i class="fas fa-plus" id="fabIcon"></i>
+  </button>
+  <div class="fab-options" id="fabOptions">
+    <button class="fab-opt" onclick="openModal('loginModal')" title="Connexion"><i class="fas fa-sign-in-alt"></i></button>
+    <button class="fab-opt" onclick="openModal('dashboardModal')" title="Dashboard"><i class="fas fa-tachometer-alt"></i></button>
+    <button class="fab-opt" id="scrollTopBtn" title="Haut de page" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
